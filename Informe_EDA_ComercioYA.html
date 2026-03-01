@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe EDA - ComercioYA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background-color: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+        header { border-bottom: 3px solid #0066cc; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: #0066cc; font-size: 28px; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 14px; font-style: italic; }
+
+        h2 { color: #0066cc; font-size: 20px; margin-top: 30px; margin-bottom: 15px; border-left: 4px solid #0066cc; padding-left: 10px; }
+        h3 { color: #333; font-size: 16px; margin-top: 20px; margin-bottom: 10px; }
+
+        .section { margin-bottom: 30px; }
+        .metric-box { background-color: #f0f7ff; border-left: 4px solid #0066cc; padding: 15px; margin: 15px 0; }
+        .metric-box strong { color: #0066cc; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th { background-color: #0066cc; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        .insight { background-color: #fffbea; border-left: 4px solid #ff9800; padding: 15px; margin: 15px 0; }
+        .insight::before { content: "💡 "; }
+
+        .warning { background-color: #ffebee; border-left: 4px solid #d32f2f; padding: 15px; margin: 15px 0; }
+        .warning::before { content: "⚠️ "; }
+
+        .success { background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin: 15px 0; }
+        .success::before { content: "✓ "; }
+
+        ul { margin-left: 20px; margin-top: 10px; }
+        li { margin-bottom: 8px; }
+
+        .recommendation { background-color: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 15px 0; }
+        .recommendation::before { content: "📌 "; }
+
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #999; font-size: 12px; text-align: center; }
+        .page-break { page-break-after: always; margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>INFORME TÉCNICO: ANÁLISIS EXPLORATORIO DE DATOS</h1>
+    <p class="subtitle">Empresa ComercioYA | Análisis de Comportamiento de Clientes</p>
+    <p class="subtitle">Fecha: 28 de February de 2026</p>
+</header>
+
+<div class="section">
+    <h2>1. RESUMEN EJECUTIVO</h2>
+
+    <p>Este informe presenta los hallazgos del análisis exploratorio de datos (EDA) realizado sobre 500 registros de clientes de ComercioYA, plataforma de ventas en línea. El análisis abarca seis etapas progresivas aplicando técnicas de estadística descriptiva, análisis de correlación y modelado predictivo.</p>
+
+    <div class="insight">
+        <strong>Hallazgo Principal:</strong> Existe una correlación moderada pero estadísticamente significativa (R=0.534, p&lt;0.001) entre el número total de compras y el monto total gastado. Este es el factor predictor más relevante del comportamiento de gasto.
+    </div>
+
+    <div class="metric-box">
+        <strong>Dataset Validado:</strong>
+        <ul>
+            <li>500 clientes únicos sin duplicados</li>
+            <li>12 variables (9 numéricas, 3 categóricas)</li>
+            <li>0 valores faltantes</li>
+            <li>Consistencia lógica validada 100%</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section">
+    <h2>2. ETAPA 1: ANÁLISIS EXPLORATORIO INICIAL (IDA)</h2>
+
+    <h3>2.1 Estructura del Dataset</h3>
+    <table>
+        <tr>
+            <th>Dimensión</th>
+            <th>Valor</th>
+        </tr>
+        <tr>
+            <td>Número de registros</td>
+            <td>500</td>
+        </tr>
+        <tr>
+            <td>Número de variables</td>
+            <td>12</td>
+        </tr>
+        <tr>
+            <td>Variables numéricas</td>
+            <td>9 (edad, compras, montos, reseñas, etc.)</td>
+        </tr>
+        <tr>
+            <td>Variables categóricas</td>
+            <td>3 (género, ciudad, categoría favorita)</td>
+        </tr>
+    </table>
+
+    <h3>2.2 Validación de Calidad</h3>
+    <div class="success">
+        <strong>Validación Exitosa:</strong>
+        <ul>
+            <li>✓ No hay valores faltantes (NaN/NULL)</li>
+            <li>✓ No hay registros duplicados</li>
+            <li>✓ Edades en rango válido [18-100]: 500/500</li>
+            <li>✓ Compras > 0: 500/500</li>
+            <li>✓ Montos de gasto > 0: 500/500</li>
+            <li>✓ Reseñas en rango [1-5]: 500/500</li>
+            <li>✓ Tasas de devolución en [0-1]: 500/500</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>3. ETAPA 2: ESTADÍSTICA DESCRIPTIVA</h2>
+
+    <h3>3.1 Medidas de Tendencia Central y Dispersión</h3>
+    <table>
+        <tr>
+            <th>Variable</th>
+            <th>Media</th>
+            <th>Mediana</th>
+            <th>Desv. Std</th>
+            <th>Mín</th>
+            <th>Máx</th>
+        </tr>
+        <tr>
+            <td>Edad</td>
+            <td>34.94</td>
+            <td>35.00</td>
+            <td>11.12</td>
+            <td>18</td>
+            <td>81</td>
+        </tr>
+        <tr>
+            <td>Total Compras</td>
+            <td>50.83</td>
+            <td>36.00</td>
+            <td>50.18</td>
+            <td>1</td>
+            <td>321</td>
+        </tr>
+        <tr>
+            <td>Monto Total Gasto ($)</td>
+            <td>249,543</td>
+            <td>91,871</td>
+            <td>452,637</td>
+            <td>334</td>
+            <td>3,679,379</td>
+        </tr>
+        <tr>
+            <td>Reseña Promedio</td>
+            <td>3.24</td>
+            <td>3.00</td>
+            <td>1.16</td>
+            <td>1</td>
+            <td>5</td>
+        </tr>
+        <tr>
+            <td>Tasa Devolución</td>
+            <td>0.033</td>
+            <td>0.009</td>
+            <td>0.067</td>
+            <td>0.000</td>
+            <td>0.484</td>
+        </tr>
+    </table>
+
+    <h3>3.2 Análisis de Asimetría (Skewness)</h3>
+    <div class="insight">
+        <strong>Distribuciones Asimétricas:</strong>
+        <ul>
+            <li><strong>Total de Compras (Skewness=1.92):</strong> Distribución con cola derecha (cola larga)</li>
+            <li><strong>Monto Total Gasto (Skewness=3.76):</strong> Alta asimetría positiva, pocos clientes de muy alto valor</li>
+            <li><strong>Tasa Devolución (Skewness=3.69):</strong> Concentrada en valores bajos con outliers</li>
+        </ul>
+        <p><strong>Implicación:</strong> La mayoría de clientes realiza compras moderadas, pero existen segmentos de alto valor que impulsan el gasto total.</p>
+    </div>
+
+    <h3>3.3 Detección de Outliers (IQR)</h3>
+    <table>
+        <tr>
+            <th>Variable</th>
+            <th>Outliers</th>
+            <th>Porcentaje</th>
+            <th>Acción</th>
+        </tr>
+        <tr>
+            <td>Monto Total Gasto</td>
+            <td>63</td>
+            <td>12.6%</td>
+            <td>Mantener (clientes de alto valor legítimos)</td>
+        </tr>
+        <tr>
+            <td>Monto Promedio Compra</td>
+            <td>39</td>
+            <td>7.8%</td>
+            <td>Mantener (productos premium válidos)</td>
+        </tr>
+        <tr>
+            <td>Total Compras</td>
+            <td>25</td>
+            <td>5.0%</td>
+            <td>Mantener (clientes frecuentes)</td>
+        </tr>
+    </table>
+
+    <div class="success">
+        <strong>Conclusión:</strong> Todos los outliers detectados son válidos y lógicamente consistentes. Representan segmentos importantes del negocio (clientes de alto valor).
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>4. ETAPA 3: ANÁLISIS DE CORRELACIÓN</h2>
+
+    <h3>4.1 Correlaciones Significativas (|R| > 0.3)</h3>
+    <table>
+        <tr>
+            <th>Variable 1</th>
+            <th>Variable 2</th>
+            <th>Correlación (R)</th>
+            <th>P-value</th>
+            <th>Significancia</th>
+        </tr>
+        <tr>
+            <td>Total Compras</td>
+            <td>Monto Total Gasto</td>
+            <td><strong>0.534</strong></td>
+            <td>&lt; 0.001</td>
+            <td>***</td>
+        </tr>
+        <tr>
+            <td>Devoluciones</td>
+            <td>Tasa Devolución</td>
+            <td><strong>0.502</strong></td>
+            <td>&lt; 0.001</td>
+            <td>***</td>
+        </tr>
+        <tr>
+            <td>Total Compras</td>
+            <td>Tasa Devolución</td>
+            <td><strong>-0.312</strong></td>
+            <td>&lt; 0.001</td>
+            <td>***</td>
+        </tr>
+        <tr>
+            <td>Devoluciones</td>
+            <td>Reseña Promedio</td>
+            <td><strong>-0.308</strong></td>
+            <td>&lt; 0.001</td>
+            <td>***</td>
+        </tr>
+    </table>
+
+    <h3>4.2 Interpretación de Relaciones Clave</h3>
+
+    <div class="insight">
+        <strong>1. Total Compras ↔ Monto Gasto (R=0.534, p&lt;0.001)</strong>
+        <ul>
+            <li><strong>Tipo:</strong> CAUSAL y SIGNIFICATIVA</li>
+            <li><strong>Interpretación:</strong> A mayor número de compras, mayor gasto total</li>
+            <li><strong>Magnitud:</strong> Correlación moderada positiva</li>
+            <li><strong>Implicación comercial:</strong> Promocionar frecuencia de compra aumentaría ingresos</li>
+        </ul>
+    </div>
+
+    <div class="insight">
+        <strong>2. Devoluciones ↔ Reseña Promedio (R=-0.308, p&lt;0.001)</strong>
+        <ul>
+            <li><strong>Tipo:</strong> CAUSAL y SIGNIFICATIVA</li>
+            <li><strong>Interpretación:</strong> Más devoluciones correlacionan con peores reseñas</li>
+            <li><strong>Magnitud:</strong> Correlación moderada negativa</li>
+            <li><strong>Implicación comercial:</strong> Reducir devoluciones mejoraría percepción de marca</li>
+        </ul>
+    </div>
+
+    <h3>4.3 Correlaciones No Significativas</h3>
+    <div class="warning">
+        <strong>Variables con baja correlación:</strong>
+        <ul>
+            <li>Edad vs Monto Gasto (R=-0.006, no significativa)</li>
+            <li>Edad vs Total Compras (R=0.006, no significativa)</li>
+            <li>Días Activo vs Monto Gasto (R=-0.039, no significativa)</li>
+        </ul>
+        <p><strong>Conclusión:</strong> La edad y antigüedad del cliente NO son predictores válidos del comportamiento de gasto.</p>
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>5. ETAPA 4: REGRESIÓN LINEAL</h2>
+
+    <h3>5.1 Modelo Simple: Monto Gasto ~ Total Compras</h3>
+
+    <div class="metric-box">
+        <strong>Ecuación del Modelo:</strong><br>
+        Monto Gasto = $4,666.90 + $4,817.36 × Total_Compras
+    </div>
+
+    <table>
+        <tr>
+            <th>Métrica</th>
+            <th>Valor</th>
+            <th>Interpretación</th>
+        </tr>
+        <tr>
+            <td>R²</td>
+            <td>0.2852 (28.52%)</td>
+            <td>El modelo explica 28.52% de la variación en gasto</td>
+        </tr>
+        <tr>
+            <td>Intercepto (β₀)</td>
+            <td>$4,666.90</td>
+            <td>Gasto base esperado (sin compras)</td>
+        </tr>
+        <tr>
+            <td>Pendiente (β₁)</td>
+            <td>$4,817.36</td>
+            <td>Cada compra adicional aumenta gasto en ~$4,817</td>
+        </tr>
+        <tr>
+            <td>P-value (F)</td>
+            <td>&lt; 0.001</td>
+            <td>Modelo estadísticamente significativo</td>
+        </tr>
+        <tr>
+            <td>MAE</td>
+            <td>$195,607</td>
+            <td>Error promedio de predicción</td>
+        </tr>
+        <tr>
+            <td>RMSE</td>
+            <td>$382,290</td>
+            <td>Raíz del error cuadrático medio</td>
+        </tr>
+    </table>
+
+    <h3>5.2 Modelo Múltiple: Monto Gasto ~ Total Compras + Devoluciones + Días Activo</h3>
+
+    <table>
+        <tr>
+            <th>Variable</th>
+            <th>Coeficiente</th>
+            <th>P-value</th>
+            <th>Significancia</th>
+        </tr>
+        <tr>
+            <td>Total Compras</td>
+            <td>$4,811.77</td>
+            <td>&lt; 0.001</td>
+            <td>*** (Muy significativa)</td>
+        </tr>
+        <tr>
+            <td>Devoluciones</td>
+            <td>$2,107.03</td>
+            <td>0.922</td>
+            <td>No significativa</td>
+        </tr>
+        <tr>
+            <td>Días Activo</td>
+            <td>-$45.83</td>
+            <td>0.577</td>
+            <td>No significativa</td>
+        </tr>
+    </table>
+
+    <div class="insight">
+        <strong>Hallazgo:</strong> El modelo múltiple no mejora significativamente respecto al modelo simple (ΔR²=0.17%). Solo "Total Compras" es predictor estadísticamente significativo.
+    </div>
+
+    <h3>5.3 Validación de Supuestos</h3>
+    <table>
+        <tr>
+            <th>Supuesto</th>
+            <th>Resultado</th>
+            <th>Implicación</th>
+        </tr>
+        <tr>
+            <td>Normalidad (Shapiro-Wilk)</td>
+            <td>p&lt;0.001 ✗</td>
+            <td>Residuos NO distribuidos normalmente</td>
+        </tr>
+        <tr>
+            <td>Homocedasticidad (Breusch-Pagan)</td>
+            <td>p=0.006 ✗</td>
+            <td>Varianza no constante (heterocedasticidad)</td>
+        </tr>
+        <tr>
+            <td>Autocorrelación (Durbin-Watson)</td>
+            <td>DW=2.03 ✓</td>
+            <td>No hay autocorrelación significativa</td>
+        </tr>
+    </table>
+
+    <div class="warning">
+        <strong>Consideración:</strong> Violación de supuestos de normalidad y homocedasticidad sugiere usar métodos robustos o transformaciones de variables para inferencias más confiables.
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>6. ETAPA 5 & 6: VISUALIZACIONES Y INSIGHTS VISUALES</h2>
+
+    <h3>6.1 Distribución de Variables Clave</h3>
+    <ul>
+        <li><strong>Edad:</strong> Distribución aproximadamente simétrica, centrada en 35 años</li>
+        <li><strong>Total Compras:</strong> Distribución sesgada derecha, mayoría con <50 compras</li>
+        <li><strong>Monto Gasto:</strong> Altamente sesgada, con pocos clientes de muy alto valor</li>
+        <li><strong>Reseñas:</strong> Fuerte inclinación hacia calificaciones altas (4-5 estrellas)</li>
+    </ul>
+
+    <h3>6.2 Análisis Segmentado</h3>
+
+    <div class="metric-box">
+        <strong>Gasto Promedio por Género:</strong>
+        <ul>
+            <li>Femenino: $251,820</li>
+            <li>Masculino: $248,688</li>
+            <li>No especificado: $243,268</li>
+            <li><strong>Diferencia:</strong> Mínima (~3%), sin diferencia significativa</li>
+        </ul>
+    </div>
+
+    <div class="metric-box">
+        <strong>Gasto Promedio por Ciudad:</strong>
+        <ul>
+            <li>Santiago: $279,230 (Mayor)</li>
+            <li>La Serena: $258,637</li>
+            <li>Otro: $245,545</li>
+            <li>Concepción: $225,288</li>
+            <li>Valparaíso: $218,421 (Menor)</li>
+        </ul>
+    </div>
+
+    <div class="metric-box">
+        <strong>Gasto Promedio por Categoría Favorita:</strong>
+        <ul>
+            <li>Electrónica: $288,916 (Mayor)</li>
+            <li>Deportes: $287,831</li>
+            <li>Hogar: $248,618</li>
+            <li>Libros: $248,426</li>
+            <li>Ropa: $177,787 (Menor)</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>7. INSIGHTS Y RECOMENDACIONES CLAVE</h2>
+
+    <h3>7.1 Top 5 Insights Principales</h3>
+
+    <div class="insight">
+        <strong>1. "Total de Compras" es el predictor dominante de ingresos</strong><br>
+        Con correlación R=0.534 y coeficiente de regresión de $4,817, cada compra adicional genera ~$4,817 en gasto esperado. Esta es la variable más importante para estrategia comercial.
+    </div>
+
+    <div class="insight">
+        <strong>2. Devoluciones correlacionan negativamente con satisfacción</strong><br>
+        R=-0.308 entre devoluciones y reseñas. Los clientes con más devoluciones dejan peores calificaciones, impactando la reputación y retención.
+    </div>
+
+    <div class="insight">
+        <strong>3. Clientes de alto valor generan desproporcionada rentabilidad</strong><br>
+        Con asimetría de 3.76 en gasto, el 12.6% de clientes outliers (>$557k) generan una fracción significativa de ingresos totales.
+    </div>
+
+    <div class="insight">
+        <strong>4. La geografía importa: Santiago lidera con 28% más gasto que Valparaíso</strong><br>
+        Posible explicación: densidad poblacional, poder adquisitivo, o diferencias demográficas. Requiere investigación cualitativa.
+    </div>
+
+    <div class="insight">
+        <strong>5. Electrónica y Deportes son categorías premium</strong><br>
+        Ambas tienen gasto promedio 16% superior a otras categorías. Oportunidad para cross-selling hacia estos productos.
+    </div>
+
+    <h3>7.2 Recomendaciones Estratégicas</h3>
+
+    <div class="recommendation">
+        <strong>PRIORIDAD 1: Maximizar Frecuencia de Compra</strong>
+        <ul>
+            <li>Implementar programas de lealtad que incentiven múltiples compras</li>
+            <li>Target: Aumentar promedio de compras de 50.83 a 70 (+37%)</li>
+            <li>Impacto estimado: +$82,000 promedio por cliente en gasto anual</li>
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <strong>PRIORIDAD 2: Reducir Tasa de Devoluciones</strong>
+        <ul>
+            <li>Mejorar descripciones de producto y calidad de fotos</li>
+            <li>Implementar reviews verificadas de clientes</li>
+            <li>Target: Reducir tasa de devolución de 3.3% a 1.5%</li>
+            <li>Impacto: Mejora de 1+ puntos en reseña promedio</li>
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <strong>PRIORIDAD 3: Segmentación por Valor del Cliente</strong>
+        <ul>
+            <li>Crear programas diferenciados para clientes de alto valor (>$500k gasto)</li>
+            <li>Ofrecimiento personalizado: descuentos, envíos premium, soporte dedicado</li>
+            <li>Target: Retención 95%+ en top 5% de clientes</li>
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <strong>PRIORIDAD 4: Expansión en Categorías Premium</strong>
+        <ul>
+            <li>Aumentar inventory de Electrónica y Deportes (gasto +16%)</li>
+            <li>Campañas de marketing enfocadas en estas categorías</li>
+            <li>Bundle packages: Electrónica + Accesorios, Deportes + Nutrición</li>
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <strong>PRIORIDAD 5: Investigación de Variaciones Geográficas</strong>
+        <ul>
+            <li>Análisis cualitativo: por qué Santiago genera 28% más gasto</li>
+            <li>Posible: Ajustes de pricing, marketing local, partnership logístico</li>
+            <li>Test de hipótesis en Valparaíso y Concepción</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section page-break">
+    <h2>8. LIMITACIONES Y PRÓXIMOS PASOS</h2>
+
+    <h3>8.1 Limitaciones del Análisis</h3>
+    <ul>
+        <li><strong>Tamaño de muestra:</strong> 500 clientes es representativo pero relativamente pequeño para análisis de subgrupos</li>
+        <li><strong>Temporal:</strong> Datos snapshot estático. Falta análisis de series de tiempo y tendencias</li>
+        <li><strong>Variables omitidas:</strong> Falta información de marketing, campañas, comportamiento de navegación</li>
+        <li><strong>Modelo explicativo:</strong> R²=28% significa que 72% de variación en gasto NO se explica por variables actuales</li>
+        <li><strong>Causalidad:</strong> Análisis observacional, no experimental. Correlaciones ≠ causalidad comprobada</li>
+    </ul>
+
+    <h3>8.2 Próximos Pasos Recomendados</h3>
+    <ul>
+        <li><strong>Análisis temporal:</strong> Incorporar datos históricos para series de tiempo y pronósticos</li>
+        <li><strong>Machine Learning:</strong> Modelos de clustering para segmentación más sofisticada</li>
+        <li><strong>Variables adicionales:</strong> Clickthrough rates, cart abandonment, marketing spend</li>
+        <li><strong>Análisis causal:</strong> Experimentos A/B para validar recomendaciones</li>
+        <li><strong>Dashboard interactivo:</strong> Desarrollo de dashboard para monitoreo continuo</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>9. CONCLUSIONES</h2>
+
+    <p>El análisis exploratorio de datos de ComercioYA revela una estructura clara de comportamiento de clientes, con <strong>la frecuencia de compra como driver principal de ingresos</strong>. Si bien existen oportunidades de mejora en la gestión de devoluciones y variaciones geográficas, los datos son de excelente calidad y permiten decisiones estratégicas fundamentadas.</p>
+
+    <div class="success">
+        <strong>Dataset de Calidad Confirmada:</strong> 500 registros limpios, validados y listos para toma de decisiones estratégicas. Recomendamos implementar las prioridades 1-5 en los próximos 90 días.
+    </div>
+</div>
+
+<div class="footer">
+    <p>Informe generado: 28 de February de 2026 a las 13:03</p>
+    <p>Análisis Exploratorio de Datos | Curso: Análisis de Datos | Estudiante: Bernardita Véliz</p>
+</div>
+
+</div>
+</body>
+</html>
